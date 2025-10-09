@@ -226,6 +226,8 @@ export function Chat({ modelId = DEFAULT_MODEL }: { modelId: string }) {
       <footer className="pb-8 text-center animate-fade-in" style={{ animationDelay: '200ms' }}>
         <p className="text-xs md:text-sm text-muted-foreground">
           © Mayday 2025
+          
+        </p>
       </footer>
     </div>
   );
