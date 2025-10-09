@@ -77,7 +77,7 @@ export function Chat({ modelId = DEFAULT_MODEL }: { modelId: string }) {
           <div className="w-full max-w-2xl text-center space-y-8 md:space-y-12">
             <h1 className="text-3xl md:text-6xl font-light tracking-tight text-foreground animate-slide-up">
               <span className="font-mono font-semibold tracking-tight bg-foreground text-background px-4 py-3 rounded-2xl shadow-border-medium">
-                AI GATEWAY
+                Mayday
               </span>
             </h1>
             <div className="w-full animate-slide-up" style={{ animationDelay: '100ms' }}>
@@ -225,25 +225,7 @@ export function Chat({ modelId = DEFAULT_MODEL }: { modelId: string }) {
 
       <footer className="pb-8 text-center animate-fade-in" style={{ animationDelay: '200ms' }}>
         <p className="text-xs md:text-sm text-muted-foreground">
-          The models in the list are a small subset of those available in the
-          Vercel AI Gateway.
-          <br />
-          See the{" "}
-          <Button
-            variant="link"
-            asChild
-            className="p-0 h-auto text-xs md:text-sm font-normal"
-          >
-            <a
-              href="https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai%2Fmodel-list&title="
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              model library
-            </a>
-          </Button>{" "}
-          for the full set.
-        </p>
+          © Mayday 2025
       </footer>
     </div>
   );
