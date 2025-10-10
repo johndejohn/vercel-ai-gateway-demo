@@ -8,7 +8,7 @@ export async function POST(req: Request) {
   const {
     messages,
     modelId = DEFAULT_MODEL,
-  };
+  }
 
   const result = streamText({
     model: gateway(modelId),
