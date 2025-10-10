@@ -132,7 +132,7 @@ export function Chat({ modelId = DEFAULT_MODEL }: { modelId: string }) {
         <div className="flex-1 flex flex-col max-w-4xl mx-auto w-full animate-fade-in overflow-hidden">
           <div className="flex-1 overflow-y-auto px-4 md:px-8 py-4 hide-scrollbar">
             <div className="flex flex-col gap-4 md:gap-6 pb-4">
-              {messages.map((m) => (
+              {messages.map((m: { id: string; role: "user" | "assistant"; parts: { type: "text"; text: string }[] }) => (
                 <div
                   key={m.id}
                   className={cn(
@@ -142,7 +142,7 @@ export function Chat({ modelId = DEFAULT_MODEL }: { modelId: string }) {
                     m.role === "assistant" && "max-w-[95%] md:max-w-[85%] text-foreground/90 leading-relaxed text-sm md:text-base"
                   )}
                 >
-                  {m.parts.map((part, i) => {
+                  {m.parts.map((part: { type: "text"; text: string }, i: number) => {
                     switch (part.type) {
                       case "text":
                         return <div key={`${m.id}-${i}`}>{part.text}</div>;
