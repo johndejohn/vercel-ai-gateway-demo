@@ -84,7 +84,7 @@ export function Chat({ modelId = DEFAULT_MODEL }: { modelId: string }) {
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
-                  sendMessage({ text: input }, { body: { modelId: currentModelId } });
+                  sendMessage(input, { body: { modelId: currentModelId } });
                   setInput("");
                 }}
               >
@@ -104,7 +104,7 @@ export function Chat({ modelId = DEFAULT_MODEL }: { modelId: string }) {
                       onKeyDown={(e) => {
                         if (e.metaKey && e.key === "Enter") {
                           sendMessage(
-                            { text: input },
+                            input,
                             { body: { modelId: currentModelId } },
                           );
                           setInput("");
@@ -187,7 +187,7 @@ export function Chat({ modelId = DEFAULT_MODEL }: { modelId: string }) {
           <form
             onSubmit={(e) => {
               e.preventDefault();
-              sendMessage({ text: input }, { body: { modelId: currentModelId } });
+              sendMessage(input, { body: { modelId: currentModelId } });
               setInput("");
             }}
             className="px-4 md:px-8 pb-6 md:pb-8"
@@ -207,7 +207,7 @@ export function Chat({ modelId = DEFAULT_MODEL }: { modelId: string }) {
                   onKeyDown={(e) => {
                     if (e.metaKey && e.key === "Enter") {
                       sendMessage(
-                        { text: input },
+                        input,
                         { body: { modelId: currentModelId } },
                       );
                       setInput("");
