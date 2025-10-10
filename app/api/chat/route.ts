@@ -8,8 +8,6 @@ export async function POST(req: Request) {
   const {
     messages,
     modelId = DEFAULT_MODEL,
-  }: { messages: UIMessage[]; modelId: string } = await req.json();
-
   };
 
   const result = streamText({
