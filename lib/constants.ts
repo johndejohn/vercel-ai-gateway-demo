@@ -1,4 +1,4 @@
-export const DEFAULT_MODEL = "xai/grok-3";
+export const DEFAULT_MODEL = "meta/llama-3.1-8b";
 
 export const SUPPORTED_MODELS = [
   "amazon/nova-lite",
