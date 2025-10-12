@@ -39,6 +39,9 @@ export async function POST(req: Request): Promise<Response> {
       model,
       system: "You are a helpful assistant.",
       messages: modelMessages,
+      onError: (e: unknown) => {
+        console.error("Error while streaming:", e);
+      },
     });
 
     // Collect the full text from the stream
@@ -48,6 +51,18 @@ export async function POST(req: Request): Promise<Response> {
     }
 
     console.log("StreamText result:", fullText);
+    console.log("Full text length:", fullText.length);
+
+    if (!fullText || fullText.trim() === '') {
+      console.error("Empty response from AI model");
+      return new Response(JSON.stringify({
+        content: "I apologize, but I'm having trouble generating a response right now. Please try again.",
+        error: "Empty response from AI model"
+      }), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      });
+    }
 
     return new Response(JSON.stringify({
       content: fullText,

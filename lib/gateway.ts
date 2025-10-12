@@ -1,9 +1,12 @@
-import { createGatewayProvider } from "@ai-sdk/gateway";
+import { createGroq } from "@ai-sdk/groq";
 
-// Create gateway provider with environment variables
-const gateway = createGatewayProvider({
-  baseURL: process.env.AI_GATEWAY_BASE_URL || "https://gateway.ai.vercel.com/v1",
-  apiKey: process.env.AI_GATEWAY_API_KEY || process.env.GROQ_API_KEY || process.env.OPENAI_API_KEY,
+// Use Groq provider directly
+const groq = createGroq({
+  apiKey: process.env.GROQ_API_KEY || process.env.AI_GATEWAY_API_KEY,
 });
 
-export { gateway };
+export const gateway = (modelId: string) => {
+  // Remove the 'groq/' prefix if present
+  const cleanModelId = modelId.replace('groq/', '');
+  return groq(cleanModelId);
+};
