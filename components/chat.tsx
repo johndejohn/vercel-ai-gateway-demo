@@ -58,6 +58,9 @@ export function Chat({ modelId = DEFAULT_MODEL }: { modelId: string }) {
     setError(null);
 
     try {
+      console.log('Sending message:', input);
+      console.log('Model ID:', options?.body?.modelId || currentModelId);
+      
       const response = await fetch('/api/chat', {
         method: 'POST',
         headers: {
@@ -69,20 +72,26 @@ export function Chat({ modelId = DEFAULT_MODEL }: { modelId: string }) {
         }),
       });
 
+      console.log('Response status:', response.status);
+
       if (!response.ok) {
+        const errorText = await response.text();
+        console.error('Error response:', errorText);
         throw new Error(`HTTP error! status: ${response.status}`);
       }
 
       const data = await response.json();
+      console.log('Response data:', data);
       
       const assistantMessage = {
         id: (Date.now() + 1).toString(),
         role: "assistant" as const,
-        content: data.content,
+        content: data.content || 'No response received',
       };
       
       setMessages(prev => [...prev, assistantMessage]);
     } catch (err) {
+      console.error('Error sending message:', err);
       setError(err instanceof Error ? err.message : 'An error occurred');
     } finally {
       setIsLoading(false);
