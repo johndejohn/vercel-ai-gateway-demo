@@ -6,8 +6,9 @@ export async function GET() {
     models: [
       {
         id: DEFAULT_MODEL,
-        name: "Llama 3.1 8B Instant",
+        name: "Mayday",
       },
     ],
   });
 }
+
