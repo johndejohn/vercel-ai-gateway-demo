@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { generateText } from "ai/sdk";
+import { streamText } from "ai";
 import { DEFAULT_MODEL } from "@/lib/constants";
 import { gateway } from "@/lib/gateway";
 
@@ -21,17 +21,22 @@ export async function POST(req: Request) {
     const model = gateway(modelId);
     console.log("Model created:", typeof model);
 
-    const result = await generateText({
+    const result = await streamText({
       model,
       system: "You are a helpful assistant.",
       messages: modelMessages,
     });
 
-    console.log("GenerateText result:", result.text);
+    // Collect the full text from the stream
+    let fullText = '';
+    for await (const chunk of result.textStream) {
+      fullText += chunk;
+    }
+
+    console.log("StreamText result:", fullText);
 
     return NextResponse.json({
-      content: result.text,
-      usage: result.usage,
+      content: fullText,
     });
   } catch (error) {
     console.error("Simple chat API error:", error);
