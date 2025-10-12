@@ -11,7 +11,7 @@ export async function POST(req: Request) {
     console.log("Messages:", messages);
 
     // Convert messages to the proper format
-    const modelMessages = messages.map((msg: any) => ({
+    const modelMessages = messages.map((msg: { role: string; content?: string; parts?: { text: string }[] }) => ({
       role: msg.role === 'user' ? 'user' as const : 'assistant' as const,
       content: msg.content || (msg.parts && msg.parts.length > 0 ? msg.parts[0].text : ''),
     }));
