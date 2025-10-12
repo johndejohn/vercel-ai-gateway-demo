@@ -16,11 +16,24 @@ export async function POST(req: Request): Promise<Response> {
     const model = gateway(modelId);
     console.log("Model created:", typeof model);
 
-    // Convert messages manually to avoid the filter error
-    const modelMessages = messages.map(msg => ({
-      role: msg.role,
-      content: msg.content || (msg.parts && msg.parts.length > 0 ? msg.parts[0].text : ''),
-    }));
+    // Convert messages to the proper format for AI SDK
+    const modelMessages = messages.map(msg => {
+      if (msg.role === 'user') {
+        return {
+          role: 'user' as const,
+          content: msg.content || (msg.parts && msg.parts.length > 0 ? msg.parts[0].text : ''),
+        };
+      } else if (msg.role === 'assistant') {
+        return {
+          role: 'assistant' as const,
+          content: msg.content || (msg.parts && msg.parts.length > 0 ? msg.parts[0].text : ''),
+        };
+      }
+      return {
+        role: 'user' as const,
+        content: msg.content || (msg.parts && msg.parts.length > 0 ? msg.parts[0].text : ''),
+      };
+    });
 
     console.log("Converted messages:", modelMessages);
 
