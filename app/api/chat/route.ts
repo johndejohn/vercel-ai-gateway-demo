@@ -1,4 +1,4 @@
-import { convertToModelMessages, streamText, type UIMessage } from "ai";
+import { streamText, type UIMessage } from "ai";
 import { DEFAULT_MODEL } from "@/lib/constants";
 import { gateway } from "@/lib/gateway";
 
