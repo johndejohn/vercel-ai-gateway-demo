@@ -1,3 +1,3 @@
-export const DEFAULT_MODEL = "openai/gpt-3.5-turbo";
+export const DEFAULT_MODEL = "gpt-3.5-turbo";
 
 

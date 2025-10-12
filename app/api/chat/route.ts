@@ -12,19 +12,29 @@ export async function POST(req: Request): Promise<Response> {
     console.log("Gateway base URL:", process.env.AI_GATEWAY_BASE_URL);
     console.log("Gateway API key exists:", !!process.env.AI_GATEWAY_API_KEY);
 
+    // Test the gateway first
+    const model = gateway(modelId);
+    console.log("Model created:", typeof model);
+
     const result = await streamText({
-      model: gateway(modelId),
-      system: "You are a software engineer exploring Generative AI.",
+      model,
+      system: "You are a helpful assistant.",
       messages: convertToModelMessages(messages),
       onError: (e: unknown) => {
         console.error("Error while streaming:", e);
       },
     });
 
+    console.log("StreamText result created successfully");
     return result.toTextStreamResponse();
   } catch (error) {
     console.error("Chat API error:", error);
-    return new Response(JSON.stringify({ error: "Internal server error", details: error instanceof Error ? error.message : "Unknown error" }), {
+    console.error("Error stack:", error instanceof Error ? error.stack : "No stack");
+    return new Response(JSON.stringify({ 
+      error: "Internal server error", 
+      details: error instanceof Error ? error.message : "Unknown error",
+      stack: error instanceof Error ? error.stack : undefined
+    }), {
       status: 500,
       headers: { "Content-Type": "application/json" },
     });
