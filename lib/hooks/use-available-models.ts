@@ -7,7 +7,7 @@ export function useAvailableModels() {
     () => [
       {
         id: DEFAULT_MODEL,
-        label: "GPT-3.5 Turbo",
+        label: "Llama 3.1 8B Instant",
       },
     ],
     []

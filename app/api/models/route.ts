@@ -6,7 +6,7 @@ export async function GET() {
     models: [
       {
         id: DEFAULT_MODEL,
-        name: "GPT-3.5 Turbo",
+        name: "Llama 3.1 8B Instant",
       },
     ],
   });

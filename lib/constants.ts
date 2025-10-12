@@ -1,3 +1,3 @@
-export const DEFAULT_MODEL = "gpt-3.5-turbo";
+export const DEFAULT_MODEL = "groq/llama-3.1-8b-instant";
 
 
