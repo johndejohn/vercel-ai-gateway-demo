@@ -47,7 +47,7 @@ export async function POST(req: Request): Promise<Response> {
     });
 
     console.log("StreamText result created successfully");
-    return result.toTextStreamResponse();
+    return result.toDataStreamResponse();
   } catch (error) {
     console.error("Chat API error:", error);
     console.error("Error stack:", error instanceof Error ? error.stack : "No stack");
