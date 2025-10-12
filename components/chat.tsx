@@ -41,7 +41,9 @@ export function Chat({ modelId = DEFAULT_MODEL }: { modelId: string }) {
     setCurrentModelId(newModelId);
   };
 
-  const { messages, error, sendMessage, regenerate, setMessages, stop } = useChat();
+  const { messages, error, sendMessage, regenerate, setMessages, stop } = useChat({
+    api: '/api/chat',
+  });
 
   const hasMessages = messages.length > 0;
 
