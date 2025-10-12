@@ -9,8 +9,6 @@ export async function POST(req: Request): Promise<Response> {
     const { messages, modelId = DEFAULT_MODEL }: { messages: UIMessage[]; modelId?: string } = await req.json();
 
     console.log("Chat API called with modelId:", modelId);
-    console.log("Gateway base URL:", process.env.AI_GATEWAY_BASE_URL);
-    console.log("Gateway API key exists:", !!process.env.AI_GATEWAY_API_KEY);
 
     // Test the gateway first
     const model = gateway(modelId);
@@ -41,13 +39,22 @@ export async function POST(req: Request): Promise<Response> {
       model,
       system: "You are a helpful assistant.",
       messages: modelMessages,
-      onError: (e: unknown) => {
-        console.error("Error while streaming:", e);
-      },
     });
 
-    console.log("StreamText result created successfully");
-    return result.toDataStreamResponse();
+    // Collect the full text from the stream
+    let fullText = '';
+    for await (const chunk of result.textStream) {
+      fullText += chunk;
+    }
+
+    console.log("StreamText result:", fullText);
+
+    return new Response(JSON.stringify({
+      content: fullText,
+    }), {
+      status: 200,
+      headers: { "Content-Type": "application/json" },
+    });
   } catch (error) {
     console.error("Chat API error:", error);
     console.error("Error stack:", error instanceof Error ? error.stack : "No stack");

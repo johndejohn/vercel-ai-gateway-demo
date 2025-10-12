@@ -1,6 +1,5 @@
 "use client";
 
-import { useChat } from "@ai-sdk/react";
 import { useRouter } from "next/navigation";
 import { ModelSelector } from "@/components/model-selector";
 import { Button } from "@/components/ui/button";
@@ -41,9 +40,68 @@ export function Chat({ modelId = DEFAULT_MODEL }: { modelId: string }) {
     setCurrentModelId(newModelId);
   };
 
-  const { messages, error, sendMessage, regenerate, setMessages, stop } = useChat({
-    api: '/api/chat',
-  });
+  const [messages, setMessages] = useState<Array<{ id: string; role: "user" | "assistant"; content: string }>>([]);
+  const [error, setError] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
+
+  const sendMessage = async (input: string, options?: { body?: { modelId: string } }) => {
+    if (!input.trim()) return;
+    
+    const userMessage = {
+      id: Date.now().toString(),
+      role: "user" as const,
+      content: input,
+    };
+    
+    setMessages(prev => [...prev, userMessage]);
+    setIsLoading(true);
+    setError(null);
+
+    try {
+      const response = await fetch('/api/chat', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          messages: [...messages, userMessage],
+          modelId: options?.body?.modelId || currentModelId,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const data = await response.json();
+      
+      const assistantMessage = {
+        id: (Date.now() + 1).toString(),
+        role: "assistant" as const,
+        content: data.content,
+      };
+      
+      setMessages(prev => [...prev, assistantMessage]);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'An error occurred');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const regenerate = () => {
+    if (messages.length > 0) {
+      const lastUserMessage = messages.findLast(msg => msg.role === 'user');
+      if (lastUserMessage) {
+        setMessages(prev => prev.slice(0, -1)); // Remove last assistant message
+        sendMessage(lastUserMessage.content, { body: { modelId: currentModelId } });
+      }
+    }
+  };
+
+  const stop = () => {
+    setIsLoading(false);
+  };
 
   const hasMessages = messages.length > 0;
 
@@ -134,7 +192,7 @@ export function Chat({ modelId = DEFAULT_MODEL }: { modelId: string }) {
         <div className="flex-1 flex flex-col max-w-4xl mx-auto w-full animate-fade-in overflow-hidden">
           <div className="flex-1 overflow-y-auto px-4 md:px-8 py-4 hide-scrollbar">
             <div className="flex flex-col gap-4 md:gap-6 pb-4">
-              {messages.map((m: { id: string; role: "user" | "assistant"; content?: string; parts?: { type: "text"; text: string }[] }) => (
+              {messages.map((m) => (
                 <div
                   key={m.id}
                   className={cn(
@@ -144,21 +202,18 @@ export function Chat({ modelId = DEFAULT_MODEL }: { modelId: string }) {
                     m.role === "assistant" && "max-w-[95%] md:max-w-[85%] text-foreground/90 leading-relaxed text-sm md:text-base"
                   )}
                 >
-                  {Array.isArray(m.parts) && m.parts.length > 0 ? (
-                    m.parts.map((part: { type: "text"; text: string }, i: number) => {
-                      switch (part.type) {
-                        case "text":
-                          return <div key={`${m.id}-${i}`}>{part.text}</div>;
-                        default:
-                          return null;
-                      }
-                    })
-                  ) : (
-                    <div>{m.content ?? ""}</div>
-                  )}
+                  <div>{m.content}</div>
                 </div>
               ))}
 
+              {isLoading && (
+                <div className="max-w-[95%] md:max-w-[85%] text-foreground/90 leading-relaxed text-sm md:text-base">
+                  <div className="flex items-center gap-2">
+                    <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-foreground/60"></div>
+                    <span className="text-muted-foreground">AI is thinking...</span>
+                  </div>
+                </div>
+              )}
               <div ref={messagesEndRef} />
             </div>
           </div>
