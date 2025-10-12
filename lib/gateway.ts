@@ -8,6 +8,10 @@ const apiKey = process.env.AI_GATEWAY_API_KEY || process.env.OPENAI_API_KEY;
 
 console.log("Gateway configuration:", { baseURL, hasApiKey: !!apiKey });
 
+if (!apiKey) {
+  throw new Error("No API key found. Please set either AI_GATEWAY_API_KEY or OPENAI_API_KEY environment variable.");
+}
+
 export const gateway = createGatewayProvider({
   baseURL,
   apiKey,

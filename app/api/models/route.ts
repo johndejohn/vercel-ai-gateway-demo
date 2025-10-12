@@ -6,7 +6,7 @@ export async function GET() {
     models: [
       {
         id: DEFAULT_MODEL,
-        name: "Mayday",
+        name: "GPT-3.5 Turbo",
       },
     ],
   });

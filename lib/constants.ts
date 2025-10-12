@@ -1,3 +1,3 @@
-export const DEFAULT_MODEL = "meta/llama-3.1-8b";
+export const DEFAULT_MODEL = "openai/gpt-3.5-turbo";
 
 
